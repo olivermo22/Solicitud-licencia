@@ -133,6 +133,10 @@ app.post("/api/logout", (req, res) => {
   req.session.destroy(() => res.json({ success: true }));
 });
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ ok: true, service: "solicitud-licencia" });
+});
+
 // =========================
 //    SUBIDA DE IMÁGENES
 // =========================
@@ -213,5 +217,6 @@ app.post("/api/forms", (req, res) => {
 // =========================
 
 app.listen(PORT, () => {
-  console.log(`Servidor escuchando en puerto ${PORT}`);
+  console.log(`[startup] Servidor escuchando en puerto ${PORT}`);
+  console.log(`[startup] Entorno: ${process.env.NODE_ENV || "development"}`);
 });
