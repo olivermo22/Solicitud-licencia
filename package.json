@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "build": "node -e \"console.log(\\\"No build step required\\\")\"",
     "start": "node server.js"
   },
   "dependencies": {
-    "@imgly/background-removal": "^1.7.0",
-    "@xenova/transformers": "^2.6.1",
     "express": "^4.19.2",
     "express-session": "^1.17.3",
-    "jimp": "^1.6.0",
     "multer": "1.4.5-lts.1"
+  },
+  "engines": {
+    "node": ">=20 <23",
+    "npm": ">=10"
   }
 }
